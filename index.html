@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Free QR Code Generator with Logo — No Signup | Qreate</title>
+    <meta name="description" content="Create custom QR codes free with Qreate: add your logo, colours and frames, then download PNG, SVG, PDF or EPS. No signup, no watermark, 100% in your browser." />
+    <link rel="canonical" href="https://qreate.app/" />
+    <meta name="theme-color" content="#011588" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/jpeg" href="/icons/favicon.jpg" />
+    <link rel="shortcut icon" href="/icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Qreate" />
+    <meta property="og:title" content="Qreate — Free Custom QR Code Generator" />
+    <meta property="og:description" content="Design, customize and download professional QR codes in seconds. Completely free, private and watermark-free." />
+    <meta property="og:url" content="https://qreate.app/" />
+    <meta property="og:image" content="https://qreate.app/icons/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Qreate — Free Custom QR Code Generator" />
+    <meta name="twitter:description" content="Make it. Scan it. Qreate it. Free QR codes with logos, frames and vector exports." />
+    <meta name="twitter:image" content="https://qreate.app/icons/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" />
+
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = JSON.parse(localStorage.getItem('qreate:theme') || '"system"');
+          var d = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (d) document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Qreate",
+        "url": "https://qreate.app/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free, private QR code generator with logos, frames, templates, bulk generation and vector exports. Runs entirely in your browser.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "creator": { "@type": "Organization", "name": "Kerplunk Media" }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Qreate needs JavaScript to generate QR codes in your browser.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

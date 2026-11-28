@@ -1,0 +1,13 @@
+{
+  "name": "Qreate — QR Code Generator",
+  "short_name": "Qreate",
+  "description": "Free, private QR code generator with logos, frames and vector exports.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#011588",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
