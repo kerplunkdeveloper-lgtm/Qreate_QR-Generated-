@@ -1,5 +1,6 @@
 import { db, uid } from '@/lib/storage/db';
 import { configFileSchema, parseDesign, parseProject } from '@/lib/storage/schema';
+import { hasPersistedWifiPassword, sanitizeValuesForStorage } from '@/lib/storage/sanitize';
 import { renderQr } from '@/lib/qr-engine';
 import { svgToCanvas } from '@/lib/qr-validator/decode';
 import { buildPayload } from '@/lib/qr-encoder/payloads';
@@ -8,6 +9,8 @@ import type { ContentTypeId, ContentValues, QrDesign, QrProject } from '@/types/
 export interface Folder { id: string; name: string; createdAt: number }
 
 export async function makeThumbnail(type: ContentTypeId, values: ContentValues, design: QrDesign): Promise<string | undefined> {
+  // Never encode Wi-Fi passwords into cached QR thumbnail images.
+  if (type === 'wifi') return undefined;
   const r = buildPayload(type, values);
   if (!r.ok) return undefined;
   try {
@@ -24,13 +27,14 @@ export async function saveProject(input: {
 }): Promise<QrProject> {
   const existing = input.id ? await db.get<QrProject>('projects', input.id) : undefined;
   const now = Date.now();
+  const safeValues = sanitizeValuesForStorage(input.contentType, input.values);
   const project: QrProject = {
     id: existing?.id ?? uid(),
     name: input.name.trim() || 'Untitled QR',
     contentType: input.contentType,
-    values: input.values,
+    values: safeValues,
     design: input.design,
-    thumbnail: await makeThumbnail(input.contentType, input.values, input.design),
+    thumbnail: await makeThumbnail(input.contentType, safeValues, input.design),
     folderId: input.folderId ?? existing?.folderId ?? null,
     favourite: input.favourite ?? existing?.favourite ?? false,
     createdAt: existing?.createdAt ?? now,
@@ -42,12 +46,35 @@ export async function saveProject(input: {
 
 export async function duplicateProject(p: QrProject): Promise<QrProject> {
   const now = Date.now();
-  const copy: QrProject = { ...structuredClone(p), id: uid(), name: `${p.name} (copy)`, createdAt: now, updatedAt: now, favourite: false };
+  const safeValues = sanitizeValuesForStorage(p.contentType, p.values);
+  const copy: QrProject = {
+    ...structuredClone(p),
+    id: uid(),
+    name: `${p.name} (copy)`,
+    values: safeValues,
+    thumbnail: p.contentType === 'wifi' ? undefined : p.thumbnail,
+    createdAt: now,
+    updatedAt: now,
+    favourite: false,
+  };
   await db.put('projects', copy);
   return copy;
 }
 
-export const listProjects = () => db.getAll<QrProject>('projects');
+export async function listProjects(): Promise<QrProject[]> {
+  const all = await db.getAll<QrProject>('projects');
+  const scrubbed: QrProject[] = [];
+  const result = all.map((p) => {
+    if (p.contentType === 'wifi' && (hasPersistedWifiPassword(p.contentType, p.values) || p.thumbnail)) {
+      const clean: QrProject = { ...p, values: sanitizeValuesForStorage(p.contentType, p.values), thumbnail: undefined };
+      scrubbed.push(clean);
+      return clean;
+    }
+    return p;
+  });
+  if (scrubbed.length) await db.putMany('projects', scrubbed).catch(() => undefined);
+  return result;
+}
 export const listFolders = () => db.getAll<Folder>('folders');
 
 export function downloadJson(data: unknown, filename: string) {
@@ -66,7 +93,12 @@ export async function exportBackup(): Promise<void> {
 }
 
 export function projectConfig(p: Omit<QrProject, 'thumbnail'>) {
-  return { app: 'qreate', kind: 'project', version: 1, project: { ...p, thumbnail: undefined } };
+  return {
+    app: 'qreate',
+    kind: 'project',
+    version: 1,
+    project: { ...p, values: sanitizeValuesForStorage(p.contentType, p.values), thumbnail: undefined },
+  };
 }
 
 const MAX_IMPORT_BYTES = 50 * 1024 * 1024;

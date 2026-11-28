@@ -25,6 +25,7 @@ import { Input, Label } from '@/components/ui/form';
 import { CONTENT_TYPE_MAP } from '@/constants/contentTypes';
 import { db } from '@/lib/storage/db';
 import { parseDesign } from '@/lib/storage/schema';
+import { hasPersistedWifiPassword, sanitizeValuesForStorage } from '@/lib/storage/sanitize';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { toast } from '@/stores/uiStore';
 import type { ContentTypeId, ContentValues, QrProject } from '@/types/qr';
@@ -44,13 +45,24 @@ function useDraftPersistence(initialType?: ContentTypeId) {
         if (projectId) {
           const p = await db.get<QrProject>('projects', projectId);
           if (p) {
-            useEditor.getState().loadProject({ ...p, design: parseDesign(p.design) });
+            const safeValues = sanitizeValuesForStorage(p.contentType, p.values);
+            if (hasPersistedWifiPassword(p.contentType, p.values) || (p.contentType === 'wifi' && p.thumbnail)) {
+              await db.put<QrProject>('projects', { ...p, values: safeValues, thumbnail: p.contentType === 'wifi' ? undefined : p.thumbnail }).catch(() => undefined);
+            }
+            useEditor.getState().loadProject({ ...p, values: safeValues, design: parseDesign(p.design) });
             params.delete('project');
             setParams(params, { replace: true });
           } else toast.error('Project not found', 'It may have been deleted.');
         } else if (!draftRestored) {
           const d = await db.get<Draft>('kv', 'draft');
-          if (d) useEditor.getState().restoreDraft({ ...d, design: parseDesign(d.design) });
+          if (d) {
+            const sanitizedValues = sanitizeValuesForStorage(d.contentType, d.values);
+            if (hasPersistedWifiPassword(d.contentType, d.values)) {
+              // Scrub any Wi-Fi password that may have been persisted by an earlier version.
+              await db.put<Draft>('kv', { ...d, values: sanitizedValues }).catch(() => undefined);
+            }
+            useEditor.getState().restoreDraft({ ...d, values: sanitizedValues, design: parseDesign(d.design) });
+          }
         }
       } catch { /* a corrupt draft is ignored */ }
       draftRestored = true;
@@ -70,7 +82,15 @@ function useDraftPersistence(initialType?: ContentTypeId) {
       clearTimeout(t);
       t = setTimeout(() => {
         const st = useEditor.getState();
-        db.put<Draft>('kv', { id: 'draft', contentType: st.contentType, values: st.values(), design: st.design, projectId: st.projectId, projectName: st.projectName, at: Date.now() }).catch(() => undefined);
+        db.put<Draft>('kv', {
+          id: 'draft',
+          contentType: st.contentType,
+          values: sanitizeValuesForStorage(st.contentType, st.values()),
+          design: st.design,
+          projectId: st.projectId,
+          projectName: st.projectName,
+          at: Date.now(),
+        }).catch(() => undefined);
       }, 800);
     });
     return () => { clearTimeout(t); unsub(); };

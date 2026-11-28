@@ -107,7 +107,13 @@ export const CONTENT_TYPES: ContentTypeDef[] = [
     fields: [
       { name: 'ssid', label: 'Network name (SSID)', kind: 'text', placeholder: 'Cafe Guest' },
       { name: 'encryption', label: 'Security', kind: 'segmented', options: [{ value: 'WPA', label: 'WPA/WPA2/WPA3' }, { value: 'WEP', label: 'WEP' }, { value: 'nopass', label: 'Open' }] },
-      { name: 'password', label: 'Password', kind: 'password', showWhen: (v) => v.encryption !== 'nopass' },
+      {
+        name: 'password',
+        label: 'Password',
+        kind: 'password',
+        showWhen: (v) => v.encryption !== 'nopass',
+        help: 'Your password is processed locally and never automatically saved.',
+      },
       { name: 'hidden', label: 'Hidden network', kind: 'checkbox' },
     ],
     defaults: { ssid: '', encryption: 'WPA', password: '', hidden: false },

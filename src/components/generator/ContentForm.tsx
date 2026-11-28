@@ -176,7 +176,7 @@ function Field({ spec, form, type }: { spec: FieldSpec; form: UseFormReturn<Cont
         </button>
       )}
       <FieldError id={`${id}-err`}>{err}</FieldError>
-      {spec.help && !err && <Hint>{spec.help}</Hint>}
+      {spec.help && (!err || spec.kind === 'password') && <Hint>{spec.help}</Hint>}
     </div>
   );
 }
