@@ -61,8 +61,12 @@ function render(p: Page): string {
     const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
     html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n  </head>`);
   }
-  // Crawlable content; React replaces #root's children when it mounts.
-  html = html.replace('<div id="root"></div>', `<div id="root"><main style="max-width:860px;margin:0 auto;padding:32px 16px;font-family:Inter,system-ui,sans-serif"><h1>${esc(p.h1)}</h1><p>${esc(p.description)}</p>${p.body}</main></div>`);
+  // Crawlable SEO content (visually hidden while React boots to avoid FOUC; shown if JS is disabled)
+  // plus a minimal critical-styled shell so the first paint matches the #011588 navbar cleanly.
+  const seoBlock = `<main class="qreate-seo-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${esc(p.h1)}</h1><p>${esc(p.description)}</p>${p.body}</main>`;
+  const bootShell = `<div aria-hidden="true" style="min-height:100vh;background:#f8fafc"><header style="height:76px;background:#011588;border-bottom:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;padding:0 24px"><img src="/qreate-logo.jpg" alt="" style="height:54px;width:auto;border-radius:6px"/></header></div>`;
+  html = html.replace('</head>', `<noscript><style>.qreate-seo-only{position:static!important;width:auto!important;height:auto!important;margin:0 auto!important;padding:32px 16px!important;max-width:860px;overflow:visible!important;clip:auto!important;white-space:normal!important;font-family:Inter,system-ui,sans-serif}</style></noscript>\n  </head>`);
+  html = html.replace('<div id="root"></div>', `<div id="root">${bootShell}${seoBlock}</div>`);
   return html;
 }
 

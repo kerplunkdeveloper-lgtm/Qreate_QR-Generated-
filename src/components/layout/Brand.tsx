@@ -7,7 +7,7 @@ export function BrandMark({ className }: { className?: string }) {
       src="/qreate-logo.jpg"
       alt=""
       aria-hidden="true"
-      className={cn('h-10 w-auto shrink-0 rounded-md object-contain', className)}
+      className={cn('h-12 w-auto shrink-0 rounded-md object-contain', className)}
     />
   );
 }
@@ -19,7 +19,7 @@ export function BrandLogo({ className, imgClassName }: { className?: string; img
         src="/qreate-logo.jpg"
         alt="QReate"
         className={cn(
-          'h-11 w-auto max-w-[165px] rounded-md object-contain sm:h-12 sm:max-w-none md:h-[52px]',
+          'h-12 w-auto max-w-[180px] rounded-md object-contain sm:h-14 sm:max-w-none md:h-[60px]',
           imgClassName,
         )}
       />

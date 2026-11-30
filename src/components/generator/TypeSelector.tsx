@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PanelLeftClose, PanelLeftOpen, Sparkles } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { CONTENT_TYPES, type ContentTypeDef } from '@/constants/contentTypes';
 import { useEditor } from '@/stores/editorStore';
 import { cn } from '@/utils/cn';
@@ -18,12 +18,11 @@ export function TypeSidebar() {
   const { contentType, setContentType } = useSelect();
   const [collapsed, setCollapsed] = useState(false);
   return (
-    <nav aria-label="QR content types" className={cn('hidden md:block transition-[width] duration-200', collapsed ? 'w-[64px]' : 'w-[216px] xl:w-[232px]')}>
-      <div className="glass-sidebar sticky top-[84px] max-h-[calc(100vh-100px)] overflow-y-auto scroll-thin rounded-2xl p-2.5">
+    <nav aria-label="QR content types" className={cn('hidden md:block transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]', collapsed ? 'w-[64px]' : 'w-[216px] xl:w-[232px]')}>
+      <div className="glass-sidebar sticky top-[92px] max-h-[calc(100vh-108px)] overflow-y-auto scroll-thin rounded-2xl p-2.5">
         <div className="mb-2 flex items-center justify-between border-b border-line/70 px-2 pb-2 pt-1">
           {!collapsed && (
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-blue dark:text-[#8FA9FF]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-blue dark:text-[#8FA9FF]">
               QR Types
             </span>
           )}
@@ -70,7 +69,7 @@ function TypeButton({ def, active, collapsed, onClick }: { def: ContentTypeDef; 
       aria-current={active ? 'true' : undefined}
       aria-label={collapsed ? def.label : undefined}
       className={cn(
-        'group relative flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] transition-all duration-150',
+        'group relative flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] transition-all duration-200 ease-out active:scale-[0.98]',
         collapsed && 'justify-center px-0 py-2.5',
         active
           ? 'border border-brand-blue/25 bg-brand-blue/10 font-semibold text-brand-blue shadow-soft dark:border-[#8FA9FF]/30 dark:bg-brand-blue/20 dark:text-[#8FA9FF]'

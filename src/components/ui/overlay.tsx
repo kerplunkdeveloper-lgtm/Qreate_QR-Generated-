@@ -12,7 +12,7 @@ export function Dialog({ open, onOpenChange, title, description, children, class
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-slate-950/50 animate-fade-in" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[2px] animate-fade-in" />
         <DialogPrimitive.Content
           className={cn('fixed left-1/2 top-1/2 z-50 flex max-h-[90vh] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-line bg-surface shadow-pop animate-slide-up focus:outline-none', className)}
         >
@@ -60,14 +60,14 @@ export function AccordionItem({ value, title, icon, children, actions }: { value
   return (
     <AccordionPrimitive.Item value={value} className="group">
       <AccordionPrimitive.Header className="flex items-center">
-        <AccordionPrimitive.Trigger className="flex flex-1 items-center gap-2.5 py-3.5 text-left font-heading text-[14px] font-semibold text-fg">
-          {icon && <span className="text-muted [&_svg]:h-4 [&_svg]:w-4">{icon}</span>}
+        <AccordionPrimitive.Trigger className="flex flex-1 items-center gap-2.5 rounded-lg py-3.5 text-left font-heading text-[14px] font-semibold text-fg transition-colors hover:text-brand-blue dark:hover:text-[#8FA9FF]">
+          {icon && <span className="flex h-7 w-7 items-center justify-center rounded-md bg-surface2 text-muted transition-colors group-data-[state=open]:bg-brand-blue/10 group-data-[state=open]:text-brand-blue dark:group-data-[state=open]:text-[#8FA9FF] [&_svg]:h-4 [&_svg]:w-4">{icon}</span>}
           <span className="flex-1">{title}</span>
-          <ChevronDown className="h-4 w-4 text-muted transition-transform group-data-[state=open]:rotate-180" aria-hidden />
+          <ChevronDown className="h-4 w-4 text-muted transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[state=open]:rotate-180" aria-hidden />
         </AccordionPrimitive.Trigger>
         {actions && <div className="ml-2 flex items-center">{actions}</div>}
       </AccordionPrimitive.Header>
-      <AccordionPrimitive.Content className="overflow-hidden pb-5 data-[state=closed]:hidden">{children}</AccordionPrimitive.Content>
+      <AccordionPrimitive.Content className="overflow-hidden pb-5 data-[state=open]:animate-slide-up data-[state=closed]:hidden">{children}</AccordionPrimitive.Content>
     </AccordionPrimitive.Item>
   );
 }

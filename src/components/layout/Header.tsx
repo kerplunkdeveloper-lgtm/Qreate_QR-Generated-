@@ -41,9 +41,9 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/15 bg-[#011588]/95 backdrop-blur-md supports-[backdrop-filter]:bg-[#011588]/90">
+    <header className="sticky top-0 z-40 border-b border-white/15 bg-[#011588] shadow-[0_6px_24px_-8px_rgba(1,21,136,0.65)]">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-yellow-400 focus:px-3 focus:py-1.5 focus:font-semibold focus:text-[#011588]">Skip to content</a>
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-3 px-3 sm:h-[72px] sm:gap-4 sm:px-4 lg:px-6">
+      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-3 px-3 sm:h-[76px] sm:gap-4 sm:px-4 md:h-20 lg:px-6">
         <Link to="/" aria-label="Qreate home" className="shrink-0"><BrandLogo /></Link>
         <nav aria-label="Main" className="mx-auto hidden md:block">
           <ul className="flex items-center gap-1">

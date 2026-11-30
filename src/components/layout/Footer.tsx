@@ -19,7 +19,7 @@ export function Footer() {
     <footer className="mt-20 border-t border-white/15 bg-[#011588] pb-24 text-white md:pb-0">
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-8 px-4 py-12 sm:grid-cols-3 lg:grid-cols-6 lg:px-6">
         <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-          <BrandLogo imgClassName="h-12 sm:h-14 lg:h-16" />
+          <BrandLogo imgClassName="h-14 sm:h-16 lg:h-[72px]" />
           <p className="mt-3 max-w-xs text-sm text-indigo-100/80">Made for Creators. Built for Everyone.</p>
           <p className="mt-2 text-xs text-indigo-200/70">Make it. Scan it. Qreate it.</p>
         </div>

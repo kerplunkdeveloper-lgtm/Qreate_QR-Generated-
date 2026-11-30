@@ -8,12 +8,12 @@ import { FAQ } from '@/constants/faq';
 import { CONTENT_TYPES } from '@/constants/contentTypes';
 
 const WHY = [
-  { icon: Gift, title: 'Completely Free', text: 'Every feature, every format, every resolution — no paywalls or trials.' },
-  { icon: InfinityIcon, title: 'Unlimited Static QR Codes', text: 'Create as many codes as you need. Static codes never expire.' },
-  { icon: UserX, title: 'No Account Required', text: 'Start designing instantly. No signup, no email, no login.' },
-  { icon: Download, title: 'High-Resolution Exports', text: 'PNG, JPEG, WebP up to 8192 px, plus vector SVG, PDF and EPS.' },
-  { icon: Palette, title: 'Advanced Customization', text: '20 body patterns, 10 eye frames and centres, gradients, logos and CTA frames.' },
-  { icon: Lock, title: 'Private by Design', text: 'Everything is generated in your browser. Nothing is uploaded.' },
+  { icon: Gift, title: '100% Free Forever', text: 'Every design tool, format, and HD export is free—no paywalls or watermarks.' },
+  { icon: InfinityIcon, title: 'Never Expires', text: 'Static QR codes have no scan limits and keep working forever.' },
+  { icon: UserX, title: 'No Signup Needed', text: 'Start creating right away. No account, no email, and no login.' },
+  { icon: Download, title: 'Print & Web Ready', text: 'Download crisp PNG, JPEG, WebP up to 8K, or vector SVG, PDF, and EPS.' },
+  { icon: Palette, title: 'Full Brand Control', text: 'Customize patterns, eye shapes, gradients, your logo, and CTA frames.' },
+  { icon: Lock, title: 'Private by Design', text: 'Everything runs inside your browser. Your data is never uploaded.' },
 ];
 
 const USES = [
@@ -25,45 +25,57 @@ const USES = [
 
 export function LandingSections() {
   return (
-    <div className="mx-auto max-w-[1200px] space-y-20 px-4 pt-20 lg:px-6">
+    <div className="mx-auto max-w-[1200px] space-y-16 px-4 pt-16 sm:px-6 md:space-y-20 md:pt-20">
       <section aria-labelledby="why-h">
-        <h2 id="why-h" className="text-2xl font-semibold sm:text-[28px]">Why Qreate?</h2>
-        <p className="mt-2 max-w-2xl text-muted">A professional QR code generator with logo support and vector exports — free, unlimited and without signup.</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-blue dark:text-[#8FA9FF]">Why Qreate</p>
+        <h2 id="why-h" className="mt-1 text-2xl font-bold sm:text-[30px]">Built for speed, privacy &amp; print quality</h2>
+        <p className="mt-2 max-w-2xl text-muted">Design custom QR codes with your logo and download print-ready files—free, unlimited, and without signup.</p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {WHY.map((w) => (
             <li key={w.title} className="card-3d card-3d-hover rounded-2xl p-6">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue dark:text-[#8FA9FF]">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-blue/15 to-brand-blue/5 text-brand-blue ring-1 ring-brand-blue/15 dark:text-[#8FA9FF]">
                 <w.icon className="h-5 w-5" aria-hidden />
               </div>
-              <h3 className="mt-4 text-[15px] font-semibold">{w.title}</h3>
-              <p className="mt-1.5 text-sm text-muted">{w.text}</p>
+              <h3 className="mt-4 text-[15.5px] font-semibold">{w.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{w.text}</p>
             </li>
           ))}
         </ul>
       </section>
 
       <section aria-labelledby="how-h">
-        <h2 id="how-h" className="text-2xl font-semibold sm:text-[28px]">How it works</h2>
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-orange">Workflow</p>
+        <h2 id="how-h" className="mt-1 text-2xl font-bold sm:text-[30px]">How it works</h2>
+        <p className="mt-2 max-w-2xl text-muted">Three simple steps from entering your link or Wi-Fi details to scanning your custom QR code.</p>
+        <div className="card-3d mt-6 overflow-hidden rounded-2xl">
+          <img
+            src="/images/qr-guide.jpg"
+            alt="Visual guide: 1. Enter details, 2. Customize QR design, 3. Scan and download"
+            className="aspect-[16/9] max-h-[380px] w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <ol className="mt-6 grid gap-4 md:grid-cols-3">
           {[
-            { icon: Sparkles, title: 'Choose your QR type', text: `Pick from ${CONTENT_TYPES.length} types — website, WhatsApp, Wi-Fi, UPI, vCard and more — and enter your content.` },
-            { icon: Palette, title: 'Customize your design', text: 'Apply a template or fine-tune colours, patterns, eyes, logo and frame. The preview updates live.' },
-            { icon: ScanLine, title: 'Download and scan', text: 'Every design is decoded automatically before you download. Export to PNG, SVG, PDF or EPS.' },
+            { icon: Sparkles, title: 'Pick a QR type', text: `Choose from ${CONTENT_TYPES.length} types like Website, Wi-Fi, WhatsApp, or UPI, and enter your details.` },
+            { icon: Palette, title: 'Style your QR', text: 'Pick a template or customize colours, shapes, logo, and frame with live preview.' },
+            { icon: ScanLine, title: 'Download & share', text: 'Auto-checked for scan reliability. Export in PNG, SVG, PDF, or EPS in one click.' },
           ].map((s, i) => (
             <li key={s.title} className="card-3d card-3d-hover rounded-2xl p-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 font-heading text-sm font-bold text-[#001487] shadow-soft">{i + 1}</span>
-                <s.icon className="h-4 w-4 text-muted" aria-hidden />
+              <div className="flex items-center justify-between">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#011588] to-brand-blue font-heading text-sm font-bold text-white shadow-soft">{i + 1}</span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-surface2 text-muted"><s.icon className="h-4 w-4" aria-hidden /></span>
               </div>
-              <h3 className="mt-4 text-[15px] font-semibold">Step {i + 1}: {s.title}</h3>
-              <p className="mt-1.5 text-sm text-muted">{s.text}</p>
+              <h3 className="mt-4 text-[15.5px] font-semibold">Step {i + 1}: {s.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
       <section aria-labelledby="use-h">
-        <h2 id="use-h" className="text-2xl font-semibold sm:text-[28px]">QR code use cases</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-blue dark:text-[#8FA9FF]">Use cases</p>
+        <h2 id="use-h" className="mt-1 text-2xl font-bold sm:text-[30px]">QR code use cases</h2>
         <ul className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
           {USES.map((u) => (
             <li key={u.label} className="card-3d card-3d-hover flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium">

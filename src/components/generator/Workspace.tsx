@@ -133,7 +133,7 @@ function Toolbar({ onSave, onTemplate, onSaveTemplate }: { onSave: () => void; o
   const m = mac ? '⌘' : 'Ctrl+';
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5 sm:px-5">
+    <div className="flex flex-wrap items-center gap-2 border-b border-line/80 bg-surface2/40 px-4 py-2.5 sm:px-5">
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <input
           value={name}
@@ -215,7 +215,7 @@ function WorkspaceInner({ heading }: { heading?: string }) {
       <div className="grid min-w-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-5">
         <div className="min-w-0 space-y-4">
           <TypeChips />
-          <div className="card-3d rounded-2xl">
+          <div className="card-3d overflow-hidden rounded-2xl">
             <Toolbar onSave={requestSave} onTemplate={() => setTplOpen(true)} onSaveTemplate={() => { setNameDraft(''); setSaveTplOpen(true); }} />
             <div className="px-4 py-5 sm:px-5">
               <div className="mb-4 flex items-center gap-2.5">
@@ -250,7 +250,7 @@ function WorkspaceInner({ heading }: { heading?: string }) {
 
         {wide && (
           <aside aria-label="Preview and export">
-            <div className="glass-sidebar sticky top-[84px] max-h-[calc(100vh-100px)] overflow-y-auto scroll-thin rounded-2xl p-4">
+            <div className="glass-sidebar sticky top-[92px] max-h-[calc(100vh-108px)] overflow-y-auto scroll-thin rounded-2xl p-4">
               <PreviewAndExport />
             </div>
           </aside>

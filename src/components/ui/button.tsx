@@ -5,8 +5,8 @@ type Variant = 'primary' | 'accent' | 'secondary' | 'ghost' | 'outline' | 'dange
 type Size = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm';
 
 const variants: Record<Variant, string> = {
-  primary: 'btn-spin-yellow',
-  accent: 'btn-spin-yellow',
+  primary: 'btn-premium',
+  accent: 'btn-premium',
   secondary: 'bg-surface2 text-fg hover:bg-line/70',
   ghost: 'text-fg hover:bg-surface2',
   outline: 'border border-line bg-surface text-fg hover:bg-surface2',
@@ -30,7 +30,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ className, v
     ref={ref}
     type={type}
     className={cn(
-      'inline-flex shrink-0 select-none items-center justify-center rounded-md font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0',
+      'inline-flex shrink-0 select-none items-center justify-center rounded-md font-medium transition-all duration-200 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0',
       variants[variant], sizes[size], className,
     )}
     {...props}

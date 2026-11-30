@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -30,6 +30,7 @@ function ScrollToTop() {
 }
 
 function Layout() {
+  const { pathname } = useLocation();
   return (
     <MotionConfig reducedMotion="user">
       <TooltipProvider>
@@ -37,7 +38,14 @@ function Layout() {
         <Header />
         <main id="main" className="min-h-[60vh]">
           <Suspense fallback={<div className="flex justify-center py-24 text-muted"><Loader2 className="h-5 w-5 animate-spin" aria-label="Loading page" /></div>}>
-            <Outlet />
+            <motion.div
+              key={pathname}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Outlet />
+            </motion.div>
           </Suspense>
         </main>
         <Footer />
